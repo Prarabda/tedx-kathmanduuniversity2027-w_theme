@@ -70,7 +70,7 @@ This is a purpose-built, lightweight WordPress theme (requires **WordPress 6.0+*
 
 ---
 
-## Documentation
+## WordPress Setup & Content Guide
 
 For Customizer settings, editable buttons, hero logo replacement, and managing Speakers, Sponsors, Organizing Committee, FAQs, and Previous Events, see the **[WordPress Setup & Content Guide](WORDPRESS_GUIDE.md)**.
 
