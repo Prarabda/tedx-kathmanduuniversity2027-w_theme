@@ -51,7 +51,7 @@ $register_url = ($cta_url && $cta_url !== '#') ? $cta_url : home_url('/register/
         ));
         ?>
         <?php if (get_theme_mod('tedxku_show_nav_register', false)) : ?>
-            <a class="button nav-register-btn" href="<?php echo esc_url($register_url); ?>">Register</a>
+            <a class="button nav-register-btn" href="<?php echo esc_url($register_url); ?>"><?php echo esc_html(get_theme_mod('tedxku_nav_cta_text', 'Register')); ?></a>
         <?php endif; ?>
     </nav>
 </header>

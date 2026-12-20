@@ -31,7 +31,7 @@ function tedxku_register_post_types(): void {
         'rewrite'       => array('slug' => 'speakers'),
         'menu_icon'     => 'dashicons-microphone',
         'menu_position' => 5,
-        'show_in_rest'  => true,
+        'show_in_rest'  => false,
         'supports'      => array('title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'),
     ));
 
@@ -108,7 +108,7 @@ function tedxku_register_post_types(): void {
         'show_in_menu'  => true,
         'menu_icon'     => 'dashicons-editor-help',
         'menu_position' => 8,
-        'show_in_rest'  => true,
+        'show_in_rest'  => false,
         'supports'      => array('title', 'editor', 'page-attributes'),
     ));
 
@@ -127,7 +127,7 @@ function tedxku_register_post_types(): void {
         'rewrite'       => array('slug' => 'editions'),
         'menu_icon'     => 'dashicons-calendar-alt',
         'menu_position' => 9,
-        'show_in_rest'  => true,
+        'show_in_rest'  => false,
         'supports'      => array('title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'),
     ));
 }

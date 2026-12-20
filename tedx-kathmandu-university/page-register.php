@@ -95,7 +95,7 @@ if ($tally_url) {
             <p><strong>Date:</strong> <?php echo esc_html($event_date); ?></p>
             <p><strong>Venue:</strong> <?php echo esc_html($venue); ?></p>
             <p><strong>Theme:</strong> Perceiving Perspectives</p>
-            <a class="button button-outline" style="width:100%;margin-top:16px;" href="<?php echo esc_url($event_url); ?>" target="_blank" rel="noopener noreferrer">TEDx Event Page</a>
+            <a class="button button-outline" style="width:100%;margin-top:16px;" href="<?php echo esc_url($event_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(get_theme_mod('tedxku_tedx_event_btn_text', 'TEDx Event Page')); ?></a>
         </aside>
     </div>
 </section>

@@ -28,7 +28,7 @@ $event_url  = get_theme_mod('tedxku_tedx_event_url', 'https://www.ted.com/tedx/e
             <h3><?php echo esc_html($venue); ?></h3>
             <p><strong>Date:</strong> <?php echo esc_html($event_date); ?></p>
             <p><strong>Location:</strong> Kathmandu University, Dhulikhel, Kavre, Nepal</p>
-            <a class="button" style="margin-top:16px;" href="<?php echo esc_url($event_url); ?>" target="_blank" rel="noopener noreferrer">Official TEDx Event Page</a>
+            <a class="button" style="margin-top:16px;" href="<?php echo esc_url($event_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(get_theme_mod('tedxku_tedx_event_btn_text', 'TEDx Event Page')); ?></a>
         </div>
 
         <div class="info-card">

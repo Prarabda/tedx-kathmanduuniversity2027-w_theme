@@ -210,10 +210,10 @@ h1, h2, h3, h4, p {
     background: var(--red);
     border: 1px solid var(--red);
     color: #fff !important;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-transform: none;
     cursor: pointer;
     transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
@@ -237,7 +237,7 @@ h1, h2, h3, h4, p {
 
 .section-pad {
     width: 100%;
-    padding: 110px 7%;
+    padding: 64px 7%;
 }
 
 .section-dark {
@@ -281,8 +281,8 @@ h1, h2, h3, h4, p {
 
 .hero {
     width: 100%;
-    min-height: 680px;
-    padding: 80px 7%;
+    min-height: 540px;
+    padding: 56px 7%;
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
@@ -495,7 +495,7 @@ h1, h2, h3, h4, p {
 
 .theme {
     width: 100%;
-    padding: 120px 7%;
+    padding: 64px 7%;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
@@ -555,7 +555,7 @@ h1, h2, h3, h4, p {
 
 .statement {
     width: 100%;
-    padding: 115px 7%;
+    padding: 64px 7%;
     position: relative;
     overflow: hidden;
     text-align: center;
@@ -1120,7 +1120,7 @@ h1, h2, h3, h4, p {
 
 .rsvp {
     width: 100%;
-    padding: 115px 7%;
+    padding: 64px 7%;
     text-align: center;
     background: var(--black);
 }

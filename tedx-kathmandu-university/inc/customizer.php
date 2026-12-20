@@ -67,6 +67,11 @@ function tedxku_customize_register(WP_Customize_Manager $wp_customize): void {
             'default' => false,
             'type'    => 'checkbox',
         ),
+        'tedxku_nav_cta_text' => array(
+            'label'   => __('Navbar Register Button Text', 'tedxku'),
+            'default' => 'Register',
+            'type'    => 'text',
+        ),
         'tedxku_tally_form_url' => array(
             'label'   => __('Tally Form URL (for Registration Page)', 'tedxku'),
             'default' => '',
@@ -76,6 +81,11 @@ function tedxku_customize_register(WP_Customize_Manager $wp_customize): void {
             'label'   => __('TEDx Official Event Page URL', 'tedxku'),
             'default' => 'https://www.ted.com/tedx/events/71302',
             'type'    => 'url',
+        ),
+        'tedxku_tedx_event_btn_text' => array(
+            'label'   => __('TEDx Event Page Button Text', 'tedxku'),
+            'default' => 'TEDx Event Page',
+            'type'    => 'text',
         ),
         'tedxku_theme_tagline' => array(
             'label'   => __('Theme Tagline', 'tedxku'),

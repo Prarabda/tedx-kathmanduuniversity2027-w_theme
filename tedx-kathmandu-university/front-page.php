@@ -422,8 +422,8 @@ if ($faqs->have_posts()) :
     <h2>Ideas are better<br><span>when shared.</span></h2>
     <p>Join us for a day of ideas, conversations, and perspectives worth sharing.</p>
     <div class="actions" style="justify-content:center;">
-        <a class="button" href="<?php echo esc_url($register_url); ?>">Register Now</a>
-        <a class="button button-outline" href="<?php echo esc_url($event_url); ?>" target="_blank" rel="noopener noreferrer">TEDx Event Page</a>
+        <a class="button" href="<?php echo esc_url($register_url); ?>"><?php echo esc_html($cta_text); ?></a>
+        <a class="button button-outline" href="<?php echo esc_url($event_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(get_theme_mod('tedxku_tedx_event_btn_text', 'TEDx Event Page')); ?></a>
     </div>
 </section>
 
