@@ -7,30 +7,41 @@ Built for managing speakers, organizing committee members, sponsors, FAQs, previ
 
 ---
 
-## Repository Structure (What to Keep on GitHub)
+## About the Theme
 
-### Keep
+This is a purpose-built, lightweight WordPress theme (requires **WordPress 6.0+** and **PHP 7.4+**) designed for TEDx events. Instead of hardcoding event details into templates, organizers can run and update the entire event website from the WordPress admin dashboard—from swapping the hero logo and announcing speakers to opening/closing registrations and archiving past editions.
+
+### What It Does
+
+- **Full Event Showcase:** Presents the hero section, event date/venue strip, theme description, speakers, sponsors, organizing committee, FAQs, and past event editions on a cohesive landing page with dedicated archive and single-item views.
+- **No-Code Content Management:** Every major section is backed by WordPress Custom Post Types or the Customizer, so non-technical team members can add, reorder, edit, or hide content safely.
+- **Registration Toggle Workflow:** Lets organizers switch between "Opening Soon", active registration (linking to an internal `/register/` page with optional Tally embed or an external form), and "Closed" from the Customizer.
+- **Smart Dynamic Navigation:** Automatically shows or hides menu items (**Speakers**, **Sponsors**, **Team**, **FAQ**, **Prev Year** dropdown) based on whether published content exists.
+
+### Key Features
+
+- **Speakers Carousel & Profiles:** Auto-scrolling speaker carousel (configurable speed in Customizer, default 5.5s; set `0` to disable) with a zoom-in focus on the center slide, navigation arrows, dot indicators, custom ordering, talk titles, designations, social links, and YouTube talk embed support on individual speaker pages.
+- **Tiered Sponsors & Partners:** Organizes sponsors automatically in a **Platinum → Gold → Silver → General → In-Kind Partner** hierarchy with progressive logo sizing and website links.
+- **Organizing Committee (Team) Hierarchy:** Displays leadership (**Organizer / Licensee**, **Co-Organizer**), a centered **Curator** row, and a 6-per-row Organizing Committee grid grouped by department (Operation & Management, Finance & Partnership, Design & Creative, Marketing, Supporting Team).
+- **Previous Years' Editions:** Archive and single-edition templates (`/editions/`) plus an automatic **Prev Year** dropdown in the navbar sorted by edition year.
+- **FAQs Section:** Simple WordPress CPT for adding and managing frequently asked questions on the homepage.
+- **Customizer Controls:** Live-editable hero eyebrow, title lines, description, event date, short/full venue, theme tagline and paragraphs, official TEDx event URL, registration CTA text/URL, navbar Register button toggle, Tally form URL, speakers carousel speed, and custom navbar logo.
+- **Built-in Page Templates:** Dedicated templates for About, Contact, Register, Speakers, Team, Sponsors, Event Editions, and 404.
+- **Typography & Responsive Media:** Loads Google Fonts (`DM Sans` & `Playfair Display`), registers custom cropped image sizes (`portrait`, `square`, `banner`), and supports HTML5 and custom logos.
+
+---
+
+## Repository Structure
+
 - `tedx-kathmandu-university/` — the WordPress theme folder (all `.php`, `style.css`, `assets/`, `inc/` files)
-- `Readme.md` — repository overview & GitHub-to-WordPress download instructions
+- `Readme.md` — repository overview & GitHub-to-WordPress installation guide
 - `WORDPRESS_GUIDE.md` — full WordPress admin & customization guide
-- `tedx-kathmandu-university.zip` — publish in GitHub **Releases** *(recommended instead of committing repeatedly)*
-
-### Optional / Skip
-- `index.html`, `preview.html` — static HTML previews (only keep if you want a browser preview without WordPress)
-- `nav Logo.png` — duplicate root asset (already inside `tedx-kathmandu-university/assets/images/nav-logo.png`)
 
 ---
 
 ## How to Download from GitHub & Install in WordPress
 
-### Method A: Download from GitHub Releases (Recommended)
-1. Open the repository's **Releases** page on GitHub and download `tedx-kathmandu-university.zip`.
-2. In WordPress, go to **Appearance → Themes → Add New → Upload Theme**, select the zip, and click **Install Now**.
-3. Click **Activate** (or **Replace current with uploaded** if updating).
-4. Go to **Settings → Permalinks** and click **Save Changes** once so custom post type URLs work immediately.
-
-### Method B: Download the Repository ZIP
-> **Important:** GitHub's **Code → Download ZIP** wraps everything inside a `repo-name-main/` folder. WordPress requires `tedx-kathmandu-university/style.css` at the **top level** of the zip, so re-zip just the theme folder:
+> **Important:** GitHub's **Code → Download ZIP** wraps everything inside a `repo-name-main/` folder. WordPress requires `tedx-kathmandu-university/style.css` at the **top level** of the zip, so re-zip just the theme folder before uploading.
 
 1. Click **Code → Download ZIP** on GitHub and extract it.
 2. Zip **only** the `tedx-kathmandu-university` folder using forward-slash paths:
@@ -53,7 +64,9 @@ Built for managing speakers, organizing committee members, sponsors, FAQs, previ
      }
      $zip.Dispose(); $fs.Dispose()
      ```
-3. Upload `tedx-kathmandu-university.zip` in **Appearance → Themes → Add New → Upload Theme**, then **Activate**.
+3. In your WordPress Admin Dashboard, go to **Appearance → Themes → Add New → Upload Theme**.
+4. Select `tedx-kathmandu-university.zip`, click **Install Now**, and then **Activate** (or **Replace current with uploaded** if updating).
+5. Go to **Settings → Permalinks** and click **Save Changes** once so custom post type URLs (`/speakers/`, `/editions/`, etc.) work immediately.
 
 ---
 

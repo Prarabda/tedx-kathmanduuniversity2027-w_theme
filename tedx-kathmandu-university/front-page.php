@@ -156,7 +156,8 @@ if ($speakers->have_posts()) :
         </div>
     </div>
 
-    <div class="speakers-carousel" data-autoplay="5500">
+    <?php $carousel_speed = absint(get_theme_mod('tedxku_carousel_autoplay_ms', 5500)); ?>
+    <div class="speakers-carousel" data-autoplay="<?php echo esc_attr($carousel_speed); ?>">
         <button class="carousel-btn carousel-prev" type="button" aria-label="Previous speaker">&#8249;</button>
         <div class="speakers-viewport">
             <div class="speakers-track">

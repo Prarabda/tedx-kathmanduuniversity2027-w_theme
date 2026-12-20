@@ -22,7 +22,8 @@
         var dotsWrap = carousel.querySelector('.carousel-dots');
         if (!track || slides.length === 0) return;
 
-        var delay = parseInt(carousel.getAttribute('data-autoplay'), 10) || 5500;
+        var rawDelay = parseInt(carousel.getAttribute('data-autoplay'), 10);
+        var delay = isNaN(rawDelay) ? 5500 : rawDelay;
         var current = Math.floor(slides.length / 2);
         var timer = null;
 
@@ -64,7 +65,7 @@
         }
 
         function start() {
-            if (slides.length <= 1) return;
+            if (slides.length <= 1 || delay <= 0) return;
             stop();
             timer = setInterval(function () {
                 goTo(current + 1);

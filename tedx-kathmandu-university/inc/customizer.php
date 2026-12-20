@@ -133,6 +133,22 @@ function tedxku_customize_register(WP_Customize_Manager $wp_customize): void {
         'section'     => 'tedxku_event_section',
     )));
 
+    // Speakers Carousel Autoplay Speed
+    $wp_customize->add_setting('tedxku_carousel_autoplay_ms', array(
+        'default'           => 5500,
+        'sanitize_callback' => 'absint',
+    ));
+    $wp_customize->add_control('tedxku_carousel_autoplay_ms', array(
+        'label'       => __('Speakers Carousel Speed (ms)', 'tedxku'),
+        'description' => __('Time between slides in milliseconds (e.g. 5500 = 5.5s). Set to 0 to disable autoplay.', 'tedxku'),
+        'section'     => 'tedxku_event_section',
+        'type'        => 'number',
+        'input_attrs' => array(
+            'min'  => 0,
+            'step' => 500,
+        ),
+    ));
+
     // Social Links Section
     $wp_customize->add_section('tedxku_socials_section', array(
         'title'    => __('TEDx Social Media Links', 'tedxku'),
