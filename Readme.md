@@ -46,7 +46,7 @@ Built for managing speakers, organizing committee members, sponsors, FAQs, previ
 
 ---
 
-## Documentation
+## WORDPRESS THEME SETUP & CUSTOMIZATION
 
 For Customizer settings, editable buttons, hero logo replacement, and managing Speakers, Sponsors, Organizing Committee, FAQs, and Previous Events, see the **[WordPress Setup & Content Guide](WORDPRESS_GUIDE.md)**.
 
