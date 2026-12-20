@@ -21,7 +21,7 @@ All main text and settings are managed in **Appearance → Customize → TEDx Ev
 
 | Setting | What it controls |
 |---|---|
-| **Hero Eyebrow** | Small label above the title (e.g., `Kathmandu University Presents`) |
+| **Hero Eyebrow** | Small label above the title (e.g., `Kathmandu University`) |
 | **Hero Title Line 1** | First line of the hero & theme title (`Perceiving`) |
 | **Hero Title Line 2** | Red italic second line (`Perspectives.`) |
 | **Hero Description** | Short intro paragraph in the hero |
