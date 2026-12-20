@@ -15,11 +15,9 @@ Version: **`1.0.0`** | Requires WordPress **6.0+** | PHP **7.4+**
 
 ---
 
-## 2. Edit Hero, Event Details, Theme Text & Navbar Register Button
+## 2. Edit Hero, Event Details & Theme Text
 
-All main text and settings are managed in the Customizer:
-
-**Appearance → Customize → TEDx Event & Hero Settings**
+All main text and settings are managed in **Appearance → Customize → TEDx Event & Hero Settings**:
 
 | Setting | What it controls |
 |---|---|
@@ -30,22 +28,35 @@ All main text and settings are managed in the Customizer:
 | **Event Date** | Displayed in hero & event strip (`04 February 2027`) |
 | **Short Location (Hero)** | Short city/venue label next to the hero date (`Dhulikhel`) |
 | **Full Venue** | Displayed in the event details strip (`CV Raman Auditorium, Dhulikhel`) |
-| **Registration Button Text** | Hero CTA text (e.g., `Registration Opening Soon` → `Register Now`) |
-| **Registration Button URL** | Link for the hero CTA button (e.g., your `/register/` page or Tally form) |
-| **Show Register Button in Navbar** | Checkbox — **leave unchecked** until registration starts, then **check it** to show the `Register` button in the top navigation bar |
-| **Tally Form URL** | Embedded form URL used on the Registration page |
 | **TEDx Official Event Page URL** | Link for the **TEDx Event Page** button |
 | **Theme Tagline** | Short tagline under the Theme heading |
 | **Theme Description Paragraphs 1–3** | Body copy in the Theme section |
 
-Click **Publish** at the top when done.
-
 ### Site Logo
 - Go to **Appearance → Customize → Site Identity → Logo** to replace the default navbar logo (`assets/images/nav-logo.png`).
 
+Click **Publish** at the top when done.
+
 ---
 
-## 3. Navigation Bar
+## 3. Enabling Registration (When Registration Opens)
+
+When you are ready to open ticket/attendee registrations:
+
+1. Go to **Appearance → Customize → TEDx Event & Hero Settings**.
+2. **Navbar Register Button:** Check **`Show Register Button in Navbar (turn on when registration starts)`**.
+3. **Hero CTA Button Text:** Change `Registration Opening Soon` to **`Register Now`** (or your preferred text).
+4. **Registration Button URL:** Set it to either:
+   - Your WordPress registration page URL (e.g., `https://tedxkathmanduuniversity.ku.edu.np/register/`), **or**
+   - Your direct external registration link (e.g., Tally, Google Forms, etc.).
+5. **Tally Form URL (optional):** If using the built-in `/register/` page template, paste your Tally embed/share URL into **Tally Form URL**.
+6. Click **Publish** at the top.
+
+To close registration later, uncheck the navbar checkbox, update the hero button text (e.g., `Registration Closed`), and click **Publish**.
+
+---
+
+## 4. Navigation Bar
 
 - The default menu automatically includes: **Home**, **Theme**, **Speakers**, **Sponsors**, **Team**, **FAQ**, and **Prev Year** (dropdown).
 - Each section link only appears if content is published for that section.
@@ -53,84 +64,51 @@ Click **Publish** at the top when done.
 
 ---
 
-## 4. Manage Speakers (Animated Zoom Carousel)
+## 5. Manage Speakers (Animated Zoom Carousel)
 
 1. Go to **Speakers → Add New**.
-2. Enter the speaker's **Name** as the title.
-3. Upload their photo using **Featured Image** (portrait works best).
-4. Fill in the details box below the editor:
-   - **Designation / Role**
-   - **Talk Title**
-   - **LinkedIn / Instagram / Website URL** (optional)
-5. Use **Page Attributes → Order** (or menu order) to control slide order.
-6. Click **Publish**.
+2. Enter the speaker's **Name** as the title and upload their photo via **Featured Image**.
+3. Fill in **Designation / Role**, **Talk Title**, and optional social links.
+4. Use **Page Attributes → Order** to control slide order, then click **Publish**.
 
-- The homepage displays speakers in an **auto-scrolling carousel (5.5s speed)** with a **zoom-in focus** on the center speaker, arrow buttons, and dot indicators.
-- If no speakers are published, the Speakers section is automatically hidden.
+The homepage displays speakers in an **auto-scrolling carousel (5.5s speed)** with a **zoom-in focus** on the center speaker, arrow buttons, and dot indicators.
 
 ---
 
-## 5. Manage Sponsors & Partners (Tier Hierarchy)
+## 6. Manage Sponsors & Partners (Tier Hierarchy)
 
-1. First, create the **Sponsor Tiers** under **Sponsors → Sponsor Tiers**:
+1. Create tiers under **Sponsors → Sponsor Tiers**:
    - `Platinum`
    - `Gold`
    - `Silver`
    - `General`
    - `In-Kind Partner`
-2. Go to **Sponsors → Add New**.
-3. Enter the sponsor's **Name** as the title.
-4. Upload their logo using **Featured Image** (transparent PNG or white-background logo recommended).
-5. Add their **Website URL** in the details box.
-6. Select the correct **Sponsor Tier** on the right panel.
-7. Click **Publish**.
+2. Go to **Sponsors → Add New**, add the sponsor name, upload their logo via **Featured Image**, add their **Website URL**, assign a **Sponsor Tier**, and click **Publish**.
 
-### Automatic Display Order & Logo Sizing
-Sponsors automatically display in this order with progressive logo sizing:
-1. **Platinum Sponsors** (largest)
-2. **Gold Sponsors**
-3. **Silver Sponsors**
-4. **General Sponsors**
-5. **In-Kind Partners** (smallest)
-
-Empty tiers are automatically hidden.
+Sponsors automatically display in **Platinum → Gold → Silver → General → In-Kind Partner** order with progressive logo sizing.
 
 ---
 
-## 6. Manage Organizing Committee (Team)
+## 7. Manage Organizing Committee (Team)
 
-1. Go to **Team → Add New**.
-2. Enter the member's **Name** as the title.
-3. Upload their photo using **Featured Image** (square photo recommended).
-4. Fill in the details box:
-   - **Hierarchy Group** — choose one of:
-     - `Organizer / Licensee (Leadership)` — top leadership row
-     - `Co-Organizer (Leadership)` — top leadership row
-     - `Curator` — centered separate row below leadership (same card size as OC)
-     - `Operation and Management` — unified 6-per-row OC grid
-     - `Finance and Partnership` — unified 6-per-row OC grid
-     - `Design and Creative` — unified 6-per-row OC grid
-     - `Marketing` — unified 6-per-row OC grid
-     - `Other / Supporting Team` — unified 6-per-row OC grid
-   - **Role / Position** (e.g., `Organizer & Licensee`, `Design Lead`)
-   - **LinkedIn / Instagram / Email** (optional)
-5. Click **Publish**.
+1. Go to **Team → Add New**, add the member's name, upload a square photo via **Featured Image**.
+2. Choose their **Hierarchy Group**:
+   - `Organizer / Licensee (Leadership)` — top leadership row
+   - `Co-Organizer (Leadership)` — top leadership row
+   - `Curator` — centered separate row below leadership (same card size as OC)
+   - `Operation and Management` / `Finance and Partnership` / `Design and Creative` / `Marketing` / `Other / Supporting Team` — unified 6-per-row OC grid
+3. Add **Role / Position** and optional social links, then click **Publish**.
 
 ---
 
-## 7. Manage FAQs
+## 8. Manage FAQs
 
-1. Go to **FAQ → Add New**.
-2. Enter the **Question** as the title.
-3. Enter the **Answer** in the main content editor.
-4. Use **Order** to sort questions.
-5. Click **Publish**.
+Go to **FAQ → Add New**, enter the question as the title, the answer in the editor, and click **Publish**.
 
 ---
 
-## 8. Updating the Theme Later
+## 9. Updating the Theme Later
 
-If you upload a new version of `tedx-kathmandu-university.zip`:
 1. Go to **Appearance → Themes → Add New → Upload Theme**.
-2. Upload the new zip and click **Replace current with uploaded**.
-3. Your Speakers, Team, Sponsors, FAQs, and Customizer settings are stored in the WordPress database and will remain intact.
+2. Upload the new `tedx-kathmandu-university.zip` and click **Replace current with uploaded**.
+3. All content and Customizer settings stay intact in the WordPress database.
