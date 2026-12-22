@@ -16,9 +16,10 @@ while (have_posts()) : the_post();
     $date     = get_post_meta(get_the_ID(), '_tedxku_edition_date', true);
     $venue    = get_post_meta(get_the_ID(), '_tedxku_edition_venue', true);
     $speakers = get_post_meta(get_the_ID(), '_tedxku_edition_speakers', true);
-    $sponsors = get_post_meta(get_the_ID(), '_tedxku_edition_sponsors', true);
-    $video    = get_post_meta(get_the_ID(), '_tedxku_video_url', true);
-    $embed    = tedxku_youtube_embed_url($video);
+    $sponsors  = get_post_meta(get_the_ID(), '_tedxku_edition_sponsors', true);
+    $event_url = get_post_meta(get_the_ID(), '_tedxku_event_url', true);
+    $video     = get_post_meta(get_the_ID(), '_tedxku_video_url', true);
+    $embed     = tedxku_youtube_embed_url($video);
 ?>
 
 <section class="page-hero">
@@ -31,6 +32,16 @@ while (have_posts()) : the_post();
     <h1><?php the_title(); ?></h1>
     <?php if ($theme) : ?>
         <p style="font-family:var(--font-serif);font-style:italic;font-size:26px;color:var(--red);margin-top:8px;">&ldquo;<?php echo esc_html($theme); ?>&rdquo;</p>
+    <?php endif; ?>
+    <?php if ($event_url || $video) : ?>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:24px;">
+            <?php if ($event_url) : ?>
+                <a class="button" href="<?php echo esc_url($event_url); ?>" target="_blank" rel="noopener noreferrer">Event Page &nearr;</a>
+            <?php endif; ?>
+            <?php if ($video) : ?>
+                <a class="button button-outline" href="<?php echo esc_url($video); ?>" target="_blank" rel="noopener noreferrer">Watch Videos &nearr;</a>
+            <?php endif; ?>
+        </div>
     <?php endif; ?>
 </section>
 

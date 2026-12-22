@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TEDXKU_VERSION', '1.0.0');
+define('TEDXKU_VERSION', '1.0.8');
 
 /**
  * Theme setup.
@@ -127,12 +127,24 @@ function tedxku_default_menu(): void {
     if (!empty($editions)) {
         $archive_url = get_post_type_archive_link('event_edition') ?: home_url('/editions/');
         echo '<li class="nav-dropdown">';
-        echo '<a href="' . esc_url($archive_url) . '" class="nav-dropdown-toggle">Prev Year <span aria-hidden="true">&#9662;</span></a>';
+        echo '<a href="' . esc_url($archive_url) . '" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Previous Events <span aria-hidden="true">&#9662;</span></a>';
         echo '<ul class="nav-dropdown-menu">';
         foreach ($editions as $ed) {
-            $year  = get_post_meta($ed->ID, '_tedxku_edition_year', true);
-            $label = $year ? $year : $ed->post_title;
-            echo '<li><a href="' . esc_url(get_permalink($ed->ID)) . '">' . esc_html($label) . '</a></li>';
+            $year      = get_post_meta($ed->ID, '_tedxku_edition_year', true);
+            $label     = $year ? $year : $ed->post_title;
+            $event_url = get_post_meta($ed->ID, '_tedxku_event_url', true) ?: get_permalink($ed->ID);
+            $video_url = get_post_meta($ed->ID, '_tedxku_video_url', true);
+            echo '<li class="nav-subdropdown">';
+            echo '<button type="button" class="nav-subdropdown-toggle" aria-haspopup="true" aria-expanded="false">';
+            echo '<span>' . esc_html($label) . '</span><span class="nav-subdropdown-arrow" aria-hidden="true">&#9656;</span>';
+            echo '</button>';
+            echo '<ul class="nav-subdropdown-menu">';
+            echo '<li><a href="' . esc_url($event_url) . '" target="_blank" rel="noopener noreferrer">Event Page</a></li>';
+            if (!empty($video_url)) {
+                echo '<li><a href="' . esc_url($video_url) . '" target="_blank" rel="noopener noreferrer">Watch Videos</a></li>';
+            }
+            echo '</ul>';
+            echo '</li>';
         }
         echo '</ul>';
         echo '</li>';

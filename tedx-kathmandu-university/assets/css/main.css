@@ -996,107 +996,162 @@ h1, h2, h3, h4, p {
 }
 
 .sponsor-card {
-    background: var(--surface-card);
-    border: 1px solid var(--border);
-    padding: 28px 24px;
+    background: transparent;
+    border: 0;
+    padding: 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 14px;
-    transition: border-color 0.25s ease, transform 0.25s ease;
+    gap: 10px;
+    transition: transform 0.25s ease;
 }
 
 .sponsor-card:hover {
-    border-color: var(--red);
     transform: translateY(-3px);
 }
 
 .sponsor-logo-box {
     width: 100%;
-    height: 110px;
+    height: 150px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 12px;
-    background: rgba(255, 255, 255, 0.96);
+    padding: 0;
+    background: transparent;
 }
 
 .sponsor-logo-box img {
-    max-height: 86px;
+    width: 100%;
+    height: 100%;
     max-width: 100%;
-    width: auto;
+    max-height: 100%;
     object-fit: contain;
+    background: transparent;
 }
 
-/* Sponsorship Tier Hierarchy & Logo Sizing */
+/* Sponsorship Tier Hierarchy & Logo + Name Sizing */
+.sponsors-grid {
+    gap: 16px;
+}
+
+.group-block {
+    margin-bottom: 32px;
+}
+
+.group-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+}
+
+.group-title::before {
+    width: 7px;
+    height: 7px;
+}
+
 .sponsor-tier-platinum {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 420px));
+    grid-template-columns: repeat(auto-fit, minmax(360px, 520px));
     justify-content: center;
 }
 .sponsor-tier-platinum .sponsor-logo-box {
-    height: 170px;
+    height: 300px;
 }
 .sponsor-tier-platinum .sponsor-logo-box img {
-    max-height: 140px;
+    max-height: 285px;
+    max-width: 440px;
+}
+.sponsor-tier-platinum .sponsor-name {
+    font-size: 20px;
+    font-weight: 800;
+}
+.sponsor-tier-platinum .sponsor-tier {
+    font-size: 11px;
 }
 
 .sponsor-tier-gold {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 320px));
+    grid-template-columns: repeat(auto-fit, minmax(290px, 390px));
     justify-content: center;
 }
 .sponsor-tier-gold .sponsor-logo-box {
-    height: 135px;
+    height: 230px;
 }
 .sponsor-tier-gold .sponsor-logo-box img {
-    max-height: 108px;
+    max-height: 215px;
+    max-width: 330px;
+}
+.sponsor-tier-gold .sponsor-name {
+    font-size: 17px;
+    font-weight: 700;
+}
+.sponsor-tier-gold .sponsor-tier {
+    font-size: 10px;
 }
 
 .sponsor-tier-silver {
-    grid-template-columns: repeat(auto-fit, minmax(210px, 265px));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 290px));
     justify-content: center;
 }
 .sponsor-tier-silver .sponsor-logo-box {
-    height: 110px;
+    height: 165px;
 }
 .sponsor-tier-silver .sponsor-logo-box img {
-    max-height: 86px;
+    max-height: 155px;
+    max-width: 240px;
+}
+.sponsor-tier-silver .sponsor-name {
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .sponsor-tier-general {
-    grid-template-columns: repeat(auto-fit, minmax(180px, 220px));
+    grid-template-columns: repeat(auto-fit, minmax(170px, 215px));
     justify-content: center;
 }
 .sponsor-tier-general .sponsor-logo-box {
-    height: 90px;
+    height: 115px;
 }
 .sponsor-tier-general .sponsor-logo-box img {
-    max-height: 68px;
+    max-height: 105px;
+    max-width: 170px;
+}
+.sponsor-tier-general .sponsor-name {
+    font-size: 11px;
+    font-weight: 500;
 }
 
 .sponsor-tier-inkind {
-    grid-template-columns: repeat(auto-fit, minmax(160px, 195px));
+    grid-template-columns: repeat(auto-fit, minmax(145px, 185px));
     justify-content: center;
 }
 .sponsor-tier-inkind .sponsor-logo-box {
-    height: 75px;
+    height: 92px;
 }
 .sponsor-tier-inkind .sponsor-logo-box img {
-    max-height: 54px;
+    max-height: 84px;
+    max-width: 135px;
+}
+.sponsor-tier-inkind .sponsor-name {
+    font-size: 10px;
+    font-weight: 500;
 }
 
 .sponsor-name {
-    font-size: 16px;
-    font-weight: 700;
-    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.4px;
     margin: 0;
 }
 
 .sponsor-tier {
     color: var(--red);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
 }
 
@@ -1390,24 +1445,75 @@ h1, h2, h3, h4, p {
 }
 
 .nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown:focus-within .nav-dropdown-menu {
+.nav-dropdown:focus-within .nav-dropdown-menu,
+.nav-dropdown.is-open .nav-dropdown-menu {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
 
-.nav-dropdown-menu a {
-    display: block;
+.nav-dropdown-menu a,
+.nav-subdropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
     padding: 10px 18px;
+    background: transparent;
+    border: 0;
     color: #ddd;
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
-.nav-dropdown-menu a:hover {
+.nav-dropdown-menu a:hover,
+.nav-subdropdown-toggle:hover,
+.nav-subdropdown.is-open > .nav-subdropdown-toggle {
     background: rgba(230, 43, 30, 0.14);
     color: var(--red);
+}
+
+.nav-subdropdown {
+    position: relative;
+}
+
+.nav-subdropdown-arrow {
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+.nav-subdropdown-menu {
+    position: absolute;
+    top: -1px;
+    right: 100%;
+    min-width: 165px;
+    list-style: none;
+    margin: 0;
+    padding: 8px 0;
+    background: #141414;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 210;
+}
+
+.nav-subdropdown:hover > .nav-subdropdown-menu,
+.nav-subdropdown:focus-within > .nav-subdropdown-menu,
+.nav-subdropdown.is-open > .nav-subdropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
 }
 
 @media (max-width: 860px) {
@@ -1422,6 +1528,25 @@ h1, h2, h3, h4, p {
         background: transparent;
         margin: 10px 0 0 8px;
         padding: 4px 0 4px 12px;
+    }
+
+    .nav-subdropdown-menu {
+        position: static;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: 0;
+        border-left: 1px solid var(--border);
+        background: transparent;
+        margin: 4px 0 6px 12px;
+        padding: 2px 0 2px 8px;
+    }
+
+    .nav-subdropdown.is-open > .nav-subdropdown-menu,
+    .nav-subdropdown:focus-within > .nav-subdropdown-menu {
+        display: block;
     }
 }
 

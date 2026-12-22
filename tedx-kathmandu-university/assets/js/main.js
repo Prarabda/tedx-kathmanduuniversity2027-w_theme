@@ -12,6 +12,68 @@
         });
     }
 
+    // Previous Events dropdown & nested event action submenu (click + hover)
+    var dropdowns = document.querySelectorAll('.nav-dropdown');
+    function closeAllDropdowns() {
+        dropdowns.forEach(function (dd) {
+            dd.classList.remove('is-open');
+            var ddToggle = dd.querySelector('.nav-dropdown-toggle');
+            if (ddToggle) ddToggle.setAttribute('aria-expanded', 'false');
+            dd.querySelectorAll('.nav-subdropdown').forEach(function (sub) {
+                sub.classList.remove('is-open');
+                var subToggle = sub.querySelector('.nav-subdropdown-toggle');
+                if (subToggle) subToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+
+    dropdowns.forEach(function (dd) {
+        var ddToggle = dd.querySelector('.nav-dropdown-toggle');
+        if (ddToggle) {
+            ddToggle.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var willOpen = !dd.classList.contains('is-open');
+                closeAllDropdowns();
+                if (willOpen) {
+                    dd.classList.add('is-open');
+                    ddToggle.setAttribute('aria-expanded', 'true');
+                }
+            });
+        }
+
+        dd.querySelectorAll('.nav-subdropdown-toggle').forEach(function (subToggle) {
+            subToggle.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var parentSub = subToggle.closest('.nav-subdropdown');
+                if (!parentSub) return;
+                var willOpen = !parentSub.classList.contains('is-open');
+                dd.querySelectorAll('.nav-subdropdown').forEach(function (sub) {
+                    sub.classList.remove('is-open');
+                    var btn = sub.querySelector('.nav-subdropdown-toggle');
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                });
+                if (willOpen) {
+                    parentSub.classList.add('is-open');
+                    subToggle.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.nav-dropdown')) {
+            closeAllDropdowns();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeAllDropdowns();
+        }
+    });
+
     // Speakers Carousel with center zoom-in & 5.5s auto-scroll
     var carousels = document.querySelectorAll('.speakers-carousel');
     carousels.forEach(function (carousel) {

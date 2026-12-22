@@ -29,31 +29,35 @@ $editions = new WP_Query(array(
     <?php if ($editions->have_posts()) : ?>
         <div class="editions-grid">
             <?php while ($editions->have_posts()) : $editions->the_post();
-                $year  = get_post_meta(get_the_ID(), '_tedxku_edition_year', true);
-                $theme = get_post_meta(get_the_ID(), '_tedxku_edition_theme', true);
-                $date  = get_post_meta(get_the_ID(), '_tedxku_edition_date', true);
+                $year      = get_post_meta(get_the_ID(), '_tedxku_edition_year', true);
+                $theme     = get_post_meta(get_the_ID(), '_tedxku_edition_theme', true);
+                $date      = get_post_meta(get_the_ID(), '_tedxku_edition_date', true);
+                $event_url = get_post_meta(get_the_ID(), '_tedxku_event_url', true);
+                $video_url = get_post_meta(get_the_ID(), '_tedxku_video_url', true);
             ?>
-                <a class="edition-card" href="<?php the_permalink(); ?>">
+                <div class="edition-card">
                     <?php if (has_post_thumbnail()) : ?>
-                        <div class="edition-card-media"><?php the_post_thumbnail('tedxku-banner'); ?></div>
+                        <a class="edition-card-media" href="<?php the_permalink(); ?>"><?php the_post_thumbnail('tedxku-banner'); ?></a>
                     <?php endif; ?>
                     <div class="edition-card-body">
                         <?php if ($year) : ?>
                             <span class="edition-year"><?php echo esc_html($year); ?></span>
                         <?php endif; ?>
-                        <h3><?php the_title(); ?></h3>
+                        <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
                         <?php if ($theme) : ?>
                             <div class="edition-theme-name">&ldquo;<?php echo esc_html($theme); ?>&rdquo;</div>
                         <?php endif; ?>
                         <?php if ($date) : ?>
                             <p style="color:#888;font-size:13px;margin-bottom:16px;"><?php echo esc_html($date); ?></p>
                         <?php endif; ?>
-                        <div class="speaker-card-footer">
-                            <span>Explore Edition</span>
-                            <span aria-hidden="true">&rarr;</span>
+                        <div class="speaker-card-footer" style="flex-wrap:wrap;gap:12px;">
+                            <a href="<?php echo esc_url($event_url ?: get_permalink()); ?>"<?php if ($event_url) echo ' target="_blank" rel="noopener noreferrer"'; ?>>Event Page &nearr;</a>
+                            <?php if ($video_url) : ?>
+                                <a href="<?php echo esc_url($video_url); ?>" target="_blank" rel="noopener noreferrer">Watch Videos &nearr;</a>
+                            <?php endif; ?>
                         </div>
                     </div>
-                </a>
+                </div>
             <?php endwhile; wp_reset_postdata(); ?>
         </div>
     <?php else : ?>
