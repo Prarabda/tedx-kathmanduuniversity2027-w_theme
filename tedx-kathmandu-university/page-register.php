@@ -1,103 +1,214 @@
+
 <?php
 /**
  * Template Name: Registration (Tally Form)
  *
- * Allows embedding a Tally.so registration form without touching code:
- * paste your Tally URL in Appearance -> Customize -> TEDx Event & Hero Settings
- * ("Tally Form URL"), or paste a Tally embed directly in the page editor.
+ * Displays a Tally registration form when configured.
+ * Otherwise, displays the Registration Opening Soon announcement.
+ *
+ * Tally URL can be configured through:
+ * Appearance -> Customize -> TEDx Event & Hero Settings -> Tally Form URL
  *
  * @package tedxku
  */
+
 if (!defined('ABSPATH')) {
     exit;
 }
 
 get_header();
 
+// Event settings.
 $event_date = get_theme_mod('tedxku_event_date', '04 February 2027');
 $venue      = get_theme_mod('tedxku_venue', 'CV Raman Auditorium, Dhulikhel');
-$event_url  = get_theme_mod('tedxku_tedx_event_url', 'https://www.ted.com/tedx/events/71302');
 $tally_url  = trim((string) get_theme_mod('tedxku_tally_form_url', ''));
 
-// Convert standard tally.so/r/ID link into an embeddable tally.so/embed/ID URL.
+// Generate Tally embed URL.
 $tally_embed_url = '';
+
 if ($tally_url) {
+
+    // Convert standard Tally URLs into embed URLs.
     if (preg_match('~tally\.so/(?:r|embed)/([a-zA-Z0-9]+)~', $tally_url, $matches)) {
-        $tally_embed_url = 'https://tally.so/embed/' . $matches[1] . '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1';
-    } else {
+
+        $tally_embed_url = 'https://tally.so/embed/' . $matches[1]
+            . '?alignLeft=1&hideTitle=1&dynamicHeight=1';
+
+    } elseif (wp_http_validate_url($tally_url)) {
+
         $tally_embed_url = $tally_url;
+
     }
 }
 ?>
 
+<!-- Registration Hero -->
 <section class="page-hero">
     <div class="section-label">Reserve Your Seat</div>
+
     <h1>Event <span>Registration.</span></h1>
-    <p>Join us on <?php echo esc_html($event_date); ?> at <?php echo esc_html($venue); ?> for a day of ideas, conversations, and perspectives worth sharing.</p>
+
+    <p>
+        Join us on <?php echo esc_html($event_date); ?>
+        at <?php echo esc_html($venue); ?>
+        for a day of ideas, conversations, and perspectives worth sharing.
+    </p>
 </section>
 
+
+<!-- Registration Content -->
 <section class="section-pad section-dark">
-    <div class="two-col" style="grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);">
-        <div class="info-card" style="padding: 36px;">
-            <div class="section-label">Registration Form</div>
 
-            <?php if ($tally_embed_url) : ?>
-                <iframe
-                    data-tally-src="<?php echo esc_url($tally_embed_url); ?>"
-                    loading="lazy"
-                    width="100%"
-                    height="560"
-                    frameborder="0"
-                    marginheight="0"
-                    marginwidth="0"
-                    title="TEDxKathmandu University Registration Form"
-                    style="background:transparent;"
-                ></iframe>
-                <script>
-                (function () {
-                    var d = document, w = "https://tally.so/widgets/embed.js", v = function () {
-                        if (typeof Tally !== "undefined") { Tally.loadEmbeds(); }
-                        else {
-                            d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (e) {
-                                e.src = e.dataset.tallySrc;
-                            });
-                        }
-                    };
-                    if (typeof Tally !== "undefined") { v(); }
-                    else if (d.querySelector('script[src="' + w + '"]') === null) {
-                        var s = d.createElement("script"); s.src = w; s.onload = v; s.onerror = v; d.body.appendChild(s);
+    <div style="
+        width:100%;
+        max-width:900px;
+        margin:0 auto;
+    ">
+
+        <?php if ($tally_embed_url) : ?>
+
+            <!-- Tally Registration Form -->
+
+            <div class="section-label" style="margin-bottom:24px;">
+                Registration Form
+            </div>
+
+            <iframe
+                data-tally-src="<?php echo esc_url($tally_embed_url); ?>"
+                loading="lazy"
+                width="100%"
+                height="700"
+                frameborder="0"
+                marginheight="0"
+                marginwidth="0"
+                title="TEDxKathmandu University Registration Form"
+                style="
+                    display:block;
+                    width:100%;
+                    min-height:700px;
+                    border:0;
+                    background:transparent;
+                    color-scheme:normal;
+                "
+            ></iframe>
+
+            <!-- Tally Embed Script -->
+            <script>
+            (function () {
+
+                var d = document;
+                var w = "https://tally.so/widgets/embed.js";
+
+                function loadTally() {
+
+                    if (typeof Tally !== "undefined") {
+
+                        Tally.loadEmbeds();
+
+                    } else {
+
+                        d.querySelectorAll(
+                            "iframe[data-tally-src]:not([src])"
+                        ).forEach(function (iframe) {
+
+                            iframe.src = iframe.dataset.tallySrc;
+
+                        });
+
                     }
-                })();
-                </script>
-            <?php else :
-                $has_content = false;
-                while (have_posts()) : the_post();
-                    if (get_the_content()) {
-                        $has_content = true;
-                        the_content();
-                    }
-                endwhile;
-                if (!$has_content) :
-            ?>
-                <div class="empty-state" style="border-style:dashed;">
-                    <h3>Tally Form Coming Soon</h3>
-                    <p>When your Tally form is ready, paste its URL (e.g. <code>https://tally.so/r/your-form-id</code>) in <strong>Appearance &rarr; Customize &rarr; TEDx Event &amp; Hero Settings &rarr; Tally Form URL</strong>, and it will appear here automatically.</p>
+                }
+
+                if (typeof Tally !== "undefined") {
+
+                    loadTally();
+
+                } else if (!d.querySelector('script[src="' + w + '"]')) {
+
+                    var script = d.createElement("script");
+
+                    script.src = w;
+                    script.onload = loadTally;
+                    script.onerror = loadTally;
+
+                    d.body.appendChild(script);
+
+                }
+
+            })();
+            </script>
+
+
+        <?php else : ?>
+
+            <!-- Registration Opening Soon Announcement -->
+
+            <div class="empty-state" style="
+                text-align:center;
+                max-width:800px;
+                margin:0 auto;
+                padding:60px 30px;
+                border:0;
+            ">
+
+                <div class="section-label">
+                    Stay Tuned
                 </div>
-            <?php
-                endif;
-            endif;
-            ?>
-        </div>
 
-        <aside class="info-card">
-            <div class="section-label">Event Details</div>
-            <h3>TEDxKathmandu University 2027</h3>
-            <p><strong>Date:</strong> <?php echo esc_html($event_date); ?></p>
-            <p><strong>Venue:</strong> <?php echo esc_html($venue); ?></p>
-            <p><strong>Theme:</strong> Perceiving Perspectives</p>
-            <a class="button button-outline" style="width:100%;margin-top:16px;" href="<?php echo esc_url($event_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html(get_theme_mod('tedxku_tedx_event_btn_text', 'TEDx Event Page')); ?></a>
-        </aside>
+                <h2>Registration Opening Soon</h2>
+
+                <p>
+                    Thank you for your interest in being part of
+                    <strong>TEDxKathmanduUniversity!</strong>
+                </p>
+
+                <p>
+                    Our attendee registration has not opened yet, but
+                    something exciting is coming your way! Get ready for
+                    an inspiring experience filled with fresh perspectives,
+                    thought-provoking talks, and meaningful conversations.
+                </p>
+
+                <p>
+                    <strong>Stay in the loop!</strong>
+                    Visit our official website regularly for registration
+                    announcements and event updates:
+                </p>
+
+                <p>
+                    🌐
+                    <a
+                        href="https://tedxkathmanduuniversity.ku.edu.np"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <strong>
+                            https://tedxkathmanduuniversity.ku.edu.np
+                        </strong>
+                    </a>
+                </p>
+
+                <p>
+                    For inquiries, contact us at
+                    <a href="mailto:tedxkathmanduuniversity@ku.edu.np">
+                        <strong>
+                            tedxkathmanduuniversity@ku.edu.np
+                        </strong>
+                    </a>.
+                </p>
+
+                <p style="margin-top:28px;">
+                    <strong>
+                        Stay tuned. We can't wait to welcome you to
+                        TEDxKathmanduUniversity!
+                    </strong>
+                </p>
+
+            </div>
+
+        <?php endif; ?>
+
     </div>
+
 </section>
 
 <?php get_footer(); ?>
