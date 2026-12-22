@@ -16,17 +16,18 @@ This is a purpose-built, lightweight WordPress theme (requires **WordPress 6.0+*
 - **Full Event Showcase:** Presents the hero section, event date/venue strip, theme description, speakers, sponsors, organizing committee, FAQs, and past event editions on a cohesive landing page with dedicated archive and single-item views.
 - **No-Code Content Management:** Every major section is backed by WordPress Custom Post Types or the Customizer, so non-technical team members can add, reorder, edit, or hide content safely.
 - **Registration Toggle Workflow:** Lets organizers switch between "Opening Soon", active registration (linking to an internal `/register/` page with optional Tally embed or an external form), and "Closed" from the Customizer.
-- **Smart Dynamic Navigation:** Automatically shows or hides menu items (**Speakers**, **Sponsors**, **Team**, **FAQ**, **Prev Year** dropdown) based on whether published content exists.
+- **Smart Dynamic Navigation:** Automatically shows or hides menu items (**Speakers**, **Sponsors**, **Team**, **FAQ**, **Previous Events** dropdown) based on whether published content exists.
+- **Previous Events Nested Dropdown:** Hovering or clicking **Previous Events** in the navbar lists past editions; hovering or clicking an edition reveals **Event Page** (official TEDx event URL, opens in a new tab) and **Watch Videos** (YouTube playlist/video URL, opens in a new tab).
 
 ### Key Features
 
-- **Speakers Carousel & Profiles:** Auto-scrolling speaker carousel (configurable speed in Customizer, default 5.5s; set `0` to disable) with a zoom-in focus on the center slide, navigation arrows, dot indicators, custom ordering, talk titles, designations, social links, and YouTube talk embed support on individual speaker pages.
-- **Tiered Sponsors & Partners:** Organizes sponsors automatically in a **Platinum → Gold → Silver → General → In-Kind Partner** hierarchy with progressive logo sizing and website links.
+- **Speakers Carousel & Profiles:** Auto-scrolling speaker carousel (configurable speed in Customizer, default 5.5s; set `0` to disable) with a zoom-in focus on the center slide, navigation arrows, dot indicators, **Quick Add Speaker** admin form, simplified Edit Speaker screen, and landing-page cards showing **Speaker Name → Designation / Role → Organization**.
+- **Tiered Sponsors & Partners:** Organizes sponsors automatically in a **Platinum → Gold → Silver → General → In-Kind Partner** hierarchy (auto-seeded tiers + Sponsor Tier dropdown in the editor) with box-free transparent logos and tier-scaled logo & text sizing.
 - **Organizing Committee (Team) Hierarchy:** Displays leadership (**Organizer / Licensee**, **Co-Organizer**), a centered **Curator** row, and a 6-per-row Organizing Committee grid grouped by department (Operation & Management, Finance & Partnership, Design & Creative, Marketing, Supporting Team).
-- **Previous Years' Editions:** Archive and single-edition templates (`/editions/`) plus an automatic **Prev Year** dropdown in the navbar sorted by edition year.
-- **FAQs Section:** Simple WordPress CPT for adding and managing frequently asked questions on the homepage.
+- **Previous Years' Editions:** Archive and single-edition templates (`/editions/`), a **Quick Add Previous Event** admin form, and an automatic **Previous Events** nested dropdown in the navbar sorted by edition year.
+- **FAQs Section:** **Quick Add FAQ** admin form and simplified Edit FAQ screen (`FAQ Answer & Order` box) for adding and managing frequently asked questions on the homepage.
 - **Customizer Controls:** Live-editable hero eyebrow, title lines, description, event date, short/full venue, theme tagline and paragraphs, official TEDx event URL, registration CTA text/URL, navbar Register button toggle, Tally form URL, speakers carousel speed, and custom navbar logo.
-- **Built-in Page Templates:** Dedicated templates for About, Contact, Register, Speakers, Team, Sponsors, Event Editions, and 404.
+- **Built-in Page Templates:** Dedicated templates for **Landing Page** (`template-landing.php`, selectable on any WordPress page for static homepage & SEO control), About, Register, Speakers, Team, Sponsors, Event Editions, and 404.
 - **Typography & Responsive Media:** Loads Google Fonts (`DM Sans` & `Playfair Display`), registers custom cropped image sizes (`portrait`, `square`, `banner`), and supports HTML5 and custom logos.
 
 ---
@@ -67,6 +68,7 @@ This is a purpose-built, lightweight WordPress theme (requires **WordPress 6.0+*
 3. In your WordPress Admin Dashboard, go to **Appearance → Themes → Add New → Upload Theme**.
 4. Select `tedx-kathmandu-university.zip`, click **Install Now**, and then **Activate** (or **Replace current with uploaded** if updating).
 5. Go to **Settings → Permalinks** and click **Save Changes** once so custom post type URLs (`/speakers/`, `/editions/`, etc.) work immediately.
+6. Create your landing page for SEO: go to **Pages → Add New**, select the **Landing Page** template in the page settings, publish it, and set it as your **Homepage** under **Settings → Reading → A static page**.
 
 ---
 

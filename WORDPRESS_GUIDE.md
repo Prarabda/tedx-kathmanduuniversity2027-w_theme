@@ -1,7 +1,7 @@
 # TEDxKathmandu University 2027 — WordPress Theme Guide
 
 Theme package: **`tedx-kathmandu-university.zip`**  
-Version: **`1.0.0`** | Requires WordPress **6.0+** | PHP **7.4+**
+Version: **`1.0.8`** | Requires WordPress **6.0+** | PHP **7.4+**
 
 ---
 
@@ -12,6 +12,16 @@ Version: **`1.0.0`** | Requires WordPress **6.0+** | PHP **7.4+**
 3. Click **Choose File**, select **`tedx-kathmandu-university.zip`**, and click **Install Now**.
 4. Click **Activate**.
 5. **Important:** Go to **Settings → Permalinks** and click **Save Changes** (no changes needed). This enables the URLs for Speakers, Team, Sponsors, and Event Editions.
+
+### Set Up the Landing Page (Recommended for SEO)
+
+The theme uses a selectable **Landing Page** template (`template-landing.php`) instead of a hardcoded `front-page.php` so you can attach a real WordPress Page to your root URL (`/`) and manage its SEO metadata:
+
+1. Go to **Pages → Add New** and give it a title (e.g., `Home` or `TEDxKathmandu University 2027`).
+2. In the right sidebar under **Template** (or **Page Attributes → Template**), select **Landing Page**, then click **Publish**.
+3. Go to **Settings → Reading**, select **A static page**, set **Homepage** to your new page, and click **Save Changes**.
+4. Make sure **"Discourage search engines from indexing this site"** is **unchecked**.
+5. Use an SEO plugin (such as **Rank Math** or **Yoast SEO**) on that page to set your **SEO Title**, **Meta Description**, **Open Graph** image, and **XML Sitemap**.
 
 ---
 
@@ -58,34 +68,36 @@ To close registration later, uncheck the navbar checkbox, update the hero button
 
 ## 4. Navigation Bar
 
-- The default menu automatically includes: **Home**, **Theme**, **Speakers**, **Sponsors**, **Team**, **FAQ**, and **Prev Year** (dropdown).
+- The default menu automatically includes: **Home**, **Theme**, **Speakers**, **Sponsors**, **Team**, **FAQ**, and **Previous Events** (nested dropdown).
+- Hovering or clicking **Previous Events** reveals the list of past editions. Hovering or clicking a specific edition reveals two new-tab links:
+  - **Event Page** — Official TEDx event page URL.
+  - **Watch Videos** — YouTube playlist or talk video URL.
 - Each section link only appears if content is published for that section.
 - To customize the menu manually: go to **Appearance → Menus**, create a menu, assign it to **Primary Menu**, and click **Save Menu**.
 
 ---
 
-## 5. Manage Speakers (Animated Zoom Carousel)
+## 5. Manage Speakers (Quick Add & Animated Zoom Carousel)
 
-1. Go to **Speakers → Add New**.
-2. Enter the speaker's **Name** as the title and upload their photo via **Featured Image**.
-3. Fill in **Designation / Role**, **Talk Title**, and optional social links.
-4. Use **Page Attributes → Order** to control slide order, then click **Publish**.
+1. Go to **Speakers → Quick Add Speaker**.
+2. Fill in **Speaker Name**, upload **Speaker Photo**, and enter **Designation / Role**, **Organization**, **Talk Title**, **Short Talk Summary**, **Bio**, and optional **YouTube / Social URLs**.
+3. Click **Publish Speaker**.
+4. Editing an existing speaker uses a simplified **Edit Speaker** screen with only those same fields (no paragraph/code editor or extra boxes).
 
-The homepage displays speakers in an **auto-scrolling carousel (5.5s speed)** with a **zoom-in focus** on the center speaker, arrow buttons, and dot indicators.
+The homepage displays speakers in an **auto-scrolling carousel (5.5s speed)** with a **zoom-in focus** on the center speaker, showing **Speaker Name → Designation / Role → Organization**.
 
 ---
 
 ## 6. Manage Sponsors & Partners (Tier Hierarchy)
 
-1. Create tiers under **Sponsors → Sponsor Tiers**:
-   - `Platinum`
-   - `Gold`
-   - `Silver`
-   - `General`
-   - `In-Kind Partner`
-2. Go to **Sponsors → Add New**, add the sponsor name, upload their logo via **Featured Image**, add their **Website URL**, assign a **Sponsor Tier**, and click **Publish**.
+Default tiers (**Platinum Sponsor**, **Gold Sponsor**, **Silver Sponsor**, **General Sponsor**, **In-Kind Partner**) are created automatically.
 
-Sponsors automatically display in **Platinum → Gold → Silver → General → In-Kind Partner** order with progressive logo sizing.
+1. Go to **Sponsors → Add New Sponsor**.
+2. Enter the sponsor's name as the title and upload their logo via **Featured Image** (use a transparent PNG/WebP for best results on the dark background).
+3. In **Sponsor Details**, choose the **Sponsor Tier** from the dropdown and add their **Website URL** (optional).
+4. Click **Publish**.
+
+Sponsors display in **Platinum → Gold → Silver → General → In-Kind Partner** order with box-free transparent logos and tier-scaled logo and text sizes.
 
 ---
 
@@ -101,13 +113,23 @@ Sponsors automatically display in **Platinum → Gold → Silver → General →
 
 ---
 
-## 8. Manage FAQs
+## 8. Manage FAQs (Quick Add & Simple Edit)
 
-Go to **FAQ → Add New**, enter the question as the title, the answer in the editor, and click **Publish**.
+1. Go to **FAQs → Quick Add FAQ**.
+2. Enter the **Question**, **Answer**, and optional **Display Order**, then click **Publish FAQ**.
+3. Editing an existing FAQ uses the same simple **FAQ Answer & Order** box without the block/code editor.
 
 ---
 
-## 9. Updating the Theme Later
+## 9. Manage Previous Events
+
+1. Go to **Previous Events → Quick Add Previous Event**.
+2. Enter **Event Title**, **Year**, **TEDx Event Page URL**, **YouTube Playlist / Video URL**, and optional **Theme Title**, **Event Date**, and **Venue**.
+3. Click **Publish Event** to add it to the **Previous Events** navbar dropdown and `/editions/` archive.
+
+---
+
+## 10. Updating the Theme Later
 
 1. Go to **Appearance → Themes → Add New → Upload Theme**.
 2. Upload the new `tedx-kathmandu-university.zip` and click **Replace current with uploaded**.
