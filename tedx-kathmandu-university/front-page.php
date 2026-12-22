@@ -1,5 +1,13 @@
 <?php
+
 /**
+ * Template Name: TEDx Landing Page
+ *
+ * @package tedxku
+ */
+if (!defined('ABSPATH')) {
+    exit;
+}
  * Front Page template — fully dynamic WordPress landing page with
  * conditional section visibility and strict committee hierarchy.
  *
